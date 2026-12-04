@@ -46,6 +46,11 @@ jobs:
       - name: Build release APK
         working-directory: src/BlackBox
         run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "ndk.dir=$ANDROID_HOME/ndk/21.0.6113669" >> local.properties
+          test -d "$ANDROID_HOME/ndk/21.0.6113669"
+          unset ANDROID_NDK ANDROID_NDK_HOME ANDROID_NDK_ROOT ANDROID_NDK_LATEST_HOME
+          find . -name .cxx -type d -prune -exec rm -rf {} +
           chmod +x gradlew
           ./gradlew assembleBlackBox64Release --no-daemon --stacktrace
 
